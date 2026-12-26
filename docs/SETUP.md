@@ -2,7 +2,7 @@
 
 This guide goes from a fresh clone to the app running on a PC or a Quest. Commands are for PowerShell on Windows.
 
-Running in a headset has not been fully tested yet. See [Status](../README.md#status) for what has.
+The standalone build has been tested on a Quest 3S. See [Status](../README.md#status) for details.
 
 ## 1. Install the tools
 
@@ -88,6 +88,9 @@ other addresses.
 The address bar is read-only in this version, but links in the page can still lead elsewhere. The APK is
 `Builds\Android\VrWebViewFixedUrl.apk` and it installs as a separate app, **VR WebView Fixed URL**, with the ID
 `com.vrwebview.viewer.fixedurl`.
+
+To add the panel to a scene of your own, see [Set up a scene in Unity](../README.md#set-up-a-scene-in-unity) or
+open `Assets/Scenes/Example.unity`.
 
 ## Controls in the headset
 

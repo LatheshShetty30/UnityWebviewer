@@ -54,11 +54,34 @@ Command-line builds (close the Editor first):
 The address bar is read-only and **Home** returns to your URL. Links inside the page can still lead elsewhere, including
 to other sites. The Android build installs as a separate app, **VR WebView Fixed URL**, next to the normal one.
 
-## Using it in your own project
+## Set up a scene in Unity
 
-Copy `Packages/com.vrwebview.core` into your project's `Packages` folder, then add a `WebBrowserPanel`
-component to an empty GameObject. Your scene needs a camera tagged `MainCamera`, an `EventSystem` with
-`XRUIInputModule`, and interactors with UI interaction enabled.
+`Assets/Scenes/Example.unity` is a ready-made example that opens Wikipedia. Open it and press **Play**.
+
+To build the same scene yourself:
+
+1. Run **VR WebView > Configure Project** once.
+2. Choose **File > New Scene** and pick the empty template.
+3. Create an empty GameObject named `VR Bootstrap` and add the **Vr Bootstrap** component. It creates the camera,
+   controllers, hands and `EventSystem` when the app starts.
+4. Create an empty GameObject named `Web Browser`, leave its position at `0, 0, 0` and add the
+   **Web Browser Panel** component.
+5. Set the fields you need in the Inspector, save the scene and press **Play**.
+
+| Field | What it does |
+|---|---|
+| Home Url | The page that opens first, and where **Home** returns |
+| Lock Url | Makes the address bar read-only |
+| Pixel Width / Height | Resolution of the web page |
+| Physical Width | Width of the window in metres |
+| Show Keyboard On Start | Whether the in-VR keyboard is open at launch |
+| Auto Place | Moves a panel left at `0, 0, 0` in front of the headset. Move the object elsewhere to pin it there. |
+
+The build menu items only build `Main.unity` and `FixedUrl.unity`. To build your own scene, add it in
+**File > Build Profiles** and build from there.
+
+To use this in another project, copy `Packages/com.vrwebview.core` into its `Packages` folder, run
+**Configure Project**, then follow the steps above.
 
 ## Status
 
@@ -66,9 +89,9 @@ component to an empty GameObject. Your scene needs a camera tagged `MainCamera`,
 |---|---|
 | Windows player build | Builds; loads and renders a page on the panel in desktop (no headset) mode |
 | Windows web backend | Click, typing, shortcuts, scroll, navigation and popups tested against Edge outside Unity |
-| Quest APK | Runs on a Quest 3S: the page renders in both eyes, YouTube video plays and the controller ray shows |
+| Quest APK | Tested on a Quest 3S and working, with both the editable and the fixed address |
 | PCVR over Quest Link | Starts with Link connected and shows the page in the headset with head tracking and the controller ray |
-| Controller clicking and scrolling, in-VR keyboard typing, hand tracking | **Not yet confirmed** |
+| Hand tracking | **Not yet confirmed** |
 | Quest rendering of WebGL | **Not yet tested**; falls back to software rendering on failure |
 
 Known limits: `<select>` dropdowns may not appear or work, and on Windows, sign-in popups that report back
