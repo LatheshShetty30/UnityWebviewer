@@ -56,6 +56,7 @@ namespace VrWebView.EditorTools
             IncludeShaders("Sprites/Default", "UI/Default");
             if (!File.Exists(ScenePath)) CreateScene();
             else AddSceneToBuild();
+            FixedUrlScene.CreateIfMissing();
             var restartNeeded = EnableInputSystem();
             AssetDatabase.SaveAssets();
 
@@ -208,7 +209,7 @@ namespace VrWebView.EditorTools
             AddSceneToBuild();
         }
 
-        static void AddSceneToBuild()
+        internal static void AddSceneToBuild()
         {
             var others = EditorBuildSettings.scenes.Where(s => s.path != ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }.Concat(others).ToArray();

@@ -3,10 +3,14 @@
     Configures the project and builds the players in Unity batch mode.
 .EXAMPLE
     .\tools\build.ps1 -Target Android
+.EXAMPLE
+    .\tools\build.ps1 -Target Android -FixedUrl
+    Builds the scene whose address cannot be edited (Assets/Prefabs/FixedUrlWebPanel.prefab).
 #>
 param(
     [ValidateSet('All', 'Windows', 'Android', 'Configure')]
     [string]$Target = 'All',
+    [switch]$FixedUrl,
     [string]$UnityPath = $(if ($env:UNITY_PATH) { $env:UNITY_PATH } else { 'C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity.exe' })
 )
 
@@ -26,8 +30,10 @@ function Invoke-UnityStep([string]$Name, [string]$Method, [string]$BuildTarget) 
     if ($process.ExitCode -ne 0) { throw "$Name failed with exit code $($process.ExitCode). See $log" }
 }
 
+$suffix = if ($FixedUrl) { 'FixedUrl' } else { '' }
+
 # Configure runs in its own editor session: input handling changes need an editor restart.
 Invoke-UnityStep 'configure' 'VrWebView.EditorTools.ProjectSetup.Configure' 'Win64'
-if ($Target -in 'All', 'Windows') { Invoke-UnityStep 'build-windows' 'VrWebView.EditorTools.Builder.Windows' 'Win64' }
-if ($Target -in 'All', 'Android') { Invoke-UnityStep 'build-android' 'VrWebView.EditorTools.Builder.Android' 'Android' }
+if ($Target -in 'All', 'Windows') { Invoke-UnityStep 'build-windows' "VrWebView.EditorTools.Builder.Windows$suffix" 'Win64' }
+if ($Target -in 'All', 'Android') { Invoke-UnityStep 'build-android' "VrWebView.EditorTools.Builder.Android$suffix" 'Android' }
 Write-Host 'Done.'

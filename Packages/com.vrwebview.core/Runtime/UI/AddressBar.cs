@@ -14,6 +14,8 @@ namespace VrWebView
         public Action Focused;
         public Action<string> Submitted;
         public Action Cancelled;
+        /// <summary>Shows the URL without letting the user edit it.</summary>
+        public bool ReadOnly;
 
         Text _label;
         Image _image;
@@ -41,6 +43,7 @@ namespace VrWebView
 
         public void OnPointerDown(PointerEventData e)
         {
+            if (ReadOnly) return;
             if (!HasFocus)
             {
                 HasFocus = true;

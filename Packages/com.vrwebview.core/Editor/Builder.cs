@@ -13,23 +13,33 @@ namespace VrWebView.EditorTools
     {
         [MenuItem("VR WebView/Build Windows (PCVR)", priority = 20)]
         public static void Windows() =>
-            Build(BuildTarget.StandaloneWindows64, BuildTargetGroup.Standalone, "Builds/Windows/VrWebView.exe");
+            Build(BuildTarget.StandaloneWindows64, BuildTargetGroup.Standalone, "Builds/Windows/VrWebView.exe", ProjectSetup.ScenePath);
 
         [MenuItem("VR WebView/Build Android (Quest)", priority = 21)]
         public static void Android() =>
-            Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/VrWebView.apk");
+            Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/VrWebView.apk", ProjectSetup.ScenePath);
 
-        static void Build(BuildTarget target, BuildTargetGroup group, string output)
+        [MenuItem("VR WebView/Build Windows (Fixed URL)", priority = 22)]
+        public static void WindowsFixedUrl() =>
+            Build(BuildTarget.StandaloneWindows64, BuildTargetGroup.Standalone, "Builds/WindowsFixedUrl/VrWebView.exe", FixedUrlScene.ScenePath);
+
+        [MenuItem("VR WebView/Build Android (Fixed URL)", priority = 23)]
+        public static void AndroidFixedUrl() =>
+            Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/VrWebViewFixedUrl.apk", FixedUrlScene.ScenePath);
+
+        static void Build(BuildTarget target, BuildTargetGroup group, string output, string scene)
         {
             if (!ProjectSetup.IsConfigured(group))
                 throw new InvalidOperationException("Run \"VR WebView > Configure Project\" first.");
+            if (!System.IO.File.Exists(scene))
+                throw new InvalidOperationException($"Missing {scene}. Run \"VR WebView > Configure Project\".");
 
             if (target == BuildTarget.Android)
                 EditorUserBuildSettings.buildAppBundle = false;
 
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { ProjectSetup.ScenePath },
+                scenes = new[] { scene },
                 locationPathName = output,
                 target = target,
                 targetGroup = group,

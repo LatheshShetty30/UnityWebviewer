@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9563695cd72174d4987efe3698872253, type: 3}
   m_Name: 
   m_EditorClassIdentifier: VrWebView::VrWebView.WebBrowserPanel
-  homeUrl: https://duckduckgo.com
+  homeUrl: https://www.youtube.com
   pixelWidth: 1280
   pixelHeight: 800
   physicalWidth: 1.6

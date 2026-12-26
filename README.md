@@ -3,10 +3,15 @@
 Browse and interact with a web page inside VR, built with Unity. Runs on PCVR (Windows, OpenXR over
 Quest Link) and standalone on Meta Quest, with an in-VR keyboard. No paid web-view plugin is needed.
 
-Inspired by [vuplex/meta-xr-webview-example](https://github.com/vuplex/meta-xr-webview-example), which
-relies on the commercial 3D WebView plugin. This project uses its own web backends instead.
-
 > **Status: early (0.1.0).** See [Status](#status) for what has and has not been tested.
+
+## Demo
+
+[![Demo video: editable and fixed address](docs/media/demo.jpg)](docs/media/demo.mp4)
+
+[Watch the video](docs/media/demo.mp4) (74 seconds, no sound). It shows the PC build with an editable address and then
+with a fixed one. It was recorded from the PC window with a Quest 3S connected over Link but not being worn, so the
+input is mouse and keyboard.
 
 ## How it works
 
@@ -25,6 +30,9 @@ Both implement one interface, `IWebSurface`, and the VR panel and keyboard only 
 
 ## Getting started
 
+The full walkthrough, including Quest Link, installing on a headset and troubleshooting, is in
+[docs/SETUP.md](docs/SETUP.md). In short:
+
 1. Clone the repository and open the folder in Unity 6000.3.
 2. Use the **VR WebView** menu to configure the project and create the scene.
 3. Open `Assets/Scenes/Main.unity` and press Play.
@@ -34,6 +42,17 @@ Command-line builds (close the Editor first):
 ```powershell
 ./tools/build.ps1
 ```
+
+## Fixed-URL version
+
+`Assets/Scenes/FixedUrl.unity` shows one page whose address cannot be edited in the built app.
+
+1. Select `Assets/Prefabs/FixedUrlWebPanel.prefab` and set **Home Url** (it is set to YouTube as an example).
+2. Build it with **VR WebView > Build Windows (Fixed URL)** or **Build Android (Fixed URL)**, or run
+   `./tools/build.ps1 -FixedUrl`.
+
+The address bar is read-only and **Home** returns to your URL. Links inside the page can still lead elsewhere, including
+to other sites. The Android build has the same application ID as the normal one, so installing it replaces that app.
 
 ## Using it in your own project
 
@@ -48,7 +67,7 @@ component to an empty GameObject. Your scene needs a camera tagged `MainCamera`,
 | Windows player build | Builds; loads and renders a page on the panel in desktop (no headset) mode |
 | Windows web backend | Click, typing, shortcuts, scroll, navigation and popups tested against Edge outside Unity |
 | Quest APK | Builds and installs on a Quest 3S; **not yet run in the headset** |
-| PCVR over Quest Link | **Not yet tested** |
+| PCVR over Quest Link | Starts with Link connected and renders YouTube in the PC window; **not yet viewed in the headset** |
 | Controllers, hand tracking, in-VR keyboard | **Not yet tested in a headset** |
 | Quest GPU rendering (video, WebGL) | **Not yet tested**; falls back to software rendering on failure |
 

@@ -16,6 +16,8 @@ namespace VrWebView
         const float HandleHeight = 48f;
 
         [SerializeField] string homeUrl = "https://duckduckgo.com";
+        [Tooltip("The address cannot be edited in the player. Links inside the page still work, and Home returns to Home Url.")]
+        [SerializeField] bool lockUrl;
         [SerializeField] int pixelWidth = 1280;
         [SerializeField] int pixelHeight = 800;
         [SerializeField] float physicalWidth = 1.6f;
@@ -45,7 +47,9 @@ namespace VrWebView
         /// <summary>True while any pointer is over the page; use it to stop thumbstick locomotion.</summary>
         public bool IsPointerOverPage => _pageInput != null && _pageInput.IsPointerOver;
 
-        public string HomeUrl { get => homeUrl; set => homeUrl = value; }
+        public bool IsUrlLocked => lockUrl;
+        /// <summary>Ignored when the URL is locked.</summary>
+        public string HomeUrl { get => homeUrl; set { if (!lockUrl) homeUrl = value; } }
 
         public bool KeyboardVisible
         {
@@ -58,10 +62,12 @@ namespace VrWebView
             }
         }
 
-        /// <summary>Loads a URL or searches for the text. Safe to call before Start.</summary>
+        /// <summary>Loads a URL or searches for the text. Safe to call before Start.
+        /// When the URL is locked only the home URL is accepted.</summary>
         public void Open(string url)
         {
             var normalized = UrlUtil.Normalize(url);
+            if (lockUrl && normalized != UrlUtil.Normalize(homeUrl)) return;
             if (_surface != null) _surface.Navigate(normalized);
             else
             {
@@ -85,7 +91,13 @@ namespace VrWebView
             if (_canvas.worldCamera == null)
                 foreach (var canvas in GetComponentsInChildren<Canvas>(true)) canvas.worldCamera = Camera.main;
 
-            if (_needsPlacing && Time.unscaledTime >= _placeAt && Camera.main != null) PlaceInFrontOfCamera();
+            if (_needsPlacing && Time.unscaledTime >= _placeAt && Camera.main != null)
+            {
+                PlaceInFrontOfCamera();
+                // A head still at the tracking origin is not tracked yet (headset off): place again once it is.
+                _needsPlacing = Camera.main.transform.localPosition == Vector3.zero;
+                _placeAt = Time.unscaledTime + 0.5f;
+            }
 
             if (IsPointerOverPage) _active = this;
             if (_active == this && Application.isFocused) _physical.Tick();
@@ -168,6 +180,7 @@ namespace VrWebView
             float addressWidth = width - x - rightWidth - 8f;
             var field = UiFactory.Image("Address", root, x, 8f, addressWidth, ToolbarHeight - 16f, UiFactory.FieldColor);
             _address = field.gameObject.AddComponent<AddressBar>();
+            _address.ReadOnly = lockUrl;
             _address.Init(field, UiFactory.Label(field.transform, "", 28, TextAnchor.MiddleLeft, 14f),
                 (int)((addressWidth - 28f) / 15.5f));
             _address.Focused = () => { _active = this; KeyboardVisible = true; };
