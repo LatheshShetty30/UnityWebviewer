@@ -86,8 +86,8 @@ other addresses.
 ```
 
 The address bar is read-only in this version, but links in the page can still lead elsewhere. The APK is
-`Builds\Android\VrWebViewFixedUrl.apk`. It has the same application ID as the normal app, so installing one
-replaces the other.
+`Builds\Android\VrWebViewFixedUrl.apk` and it installs as a separate app, **VR WebView Fixed URL**, with the ID
+`com.vrwebview.viewer.fixedurl`.
 
 ## Controls in the headset
 

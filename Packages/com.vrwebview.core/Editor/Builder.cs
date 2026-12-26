@@ -1,5 +1,6 @@
 using System;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -24,8 +25,25 @@ namespace VrWebView.EditorTools
             Build(BuildTarget.StandaloneWindows64, BuildTargetGroup.Standalone, "Builds/WindowsFixedUrl/VrWebView.exe", FixedUrlScene.ScenePath);
 
         [MenuItem("VR WebView/Build Android (Fixed URL)", priority = 23)]
-        public static void AndroidFixedUrl() =>
-            Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/VrWebViewFixedUrl.apk", FixedUrlScene.ScenePath);
+        public static void AndroidFixedUrl()
+        {
+            // Its own application ID and name, so that both apps can be installed on one headset.
+            var target = NamedBuildTarget.Android;
+            var id = PlayerSettings.GetApplicationIdentifier(target);
+            var productName = PlayerSettings.productName;
+            try
+            {
+                PlayerSettings.SetApplicationIdentifier(target, id + ".fixedurl");
+                PlayerSettings.productName = productName + " Fixed URL";
+                Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/VrWebViewFixedUrl.apk", FixedUrlScene.ScenePath);
+            }
+            finally
+            {
+                PlayerSettings.SetApplicationIdentifier(target, id);
+                PlayerSettings.productName = productName;
+                AssetDatabase.SaveAssets();
+            }
+        }
 
         static void Build(BuildTarget target, BuildTargetGroup group, string output, string scene)
         {

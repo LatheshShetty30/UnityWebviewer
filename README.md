@@ -52,7 +52,7 @@ Command-line builds (close the Editor first):
    `./tools/build.ps1 -FixedUrl`.
 
 The address bar is read-only and **Home** returns to your URL. Links inside the page can still lead elsewhere, including
-to other sites. The Android build has the same application ID as the normal one, so installing it replaces that app.
+to other sites. The Android build installs as a separate app, **VR WebView Fixed URL**, next to the normal one.
 
 ## Using it in your own project
 
@@ -66,10 +66,10 @@ component to an empty GameObject. Your scene needs a camera tagged `MainCamera`,
 |---|---|
 | Windows player build | Builds; loads and renders a page on the panel in desktop (no headset) mode |
 | Windows web backend | Click, typing, shortcuts, scroll, navigation and popups tested against Edge outside Unity |
-| Quest APK | Builds and installs on a Quest 3S; **not yet run in the headset** |
-| PCVR over Quest Link | Starts with Link connected and renders YouTube in the PC window; **not yet viewed in the headset** |
-| Controllers, hand tracking, in-VR keyboard | **Not yet tested in a headset** |
-| Quest GPU rendering (video, WebGL) | **Not yet tested**; falls back to software rendering on failure |
+| Quest APK | Runs on a Quest 3S: the page renders in both eyes, YouTube video plays and the controller ray shows |
+| PCVR over Quest Link | Starts with Link connected and shows the page in the headset with head tracking and the controller ray |
+| Controller clicking and scrolling, in-VR keyboard typing, hand tracking | **Not yet confirmed** |
+| Quest rendering of WebGL | **Not yet tested**; falls back to software rendering on failure |
 
 Known limits: `<select>` dropdowns may not appear or work, and on Windows, sign-in popups that report back
 to the opening page will not work.
