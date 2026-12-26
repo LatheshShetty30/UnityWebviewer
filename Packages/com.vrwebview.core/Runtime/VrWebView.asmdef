@@ -1,0 +1,6 @@
+{
+  "name": "VrWebView",
+  "rootNamespace": "VrWebView",
+  "references": ["Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro", "Unity.XR.Interaction.Toolkit", "Unity.XR.CoreUtils", "Unity.Nuget.Newtonsoft-Json", "Unity.XR.Hands", "Unity.XR.Management"],
+  "autoReferenced": true
+}

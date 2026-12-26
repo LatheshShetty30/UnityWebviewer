@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- usesCleartextTraffic lets the browser open plain http:// pages (blocked by default since API 28).
+         It applies to the whole app; remove it if the app must be https-only. -->
+    <application
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="true" />
+</manifest>

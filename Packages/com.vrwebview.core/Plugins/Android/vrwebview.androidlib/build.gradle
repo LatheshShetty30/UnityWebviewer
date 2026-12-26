@@ -1,0 +1,50 @@
+// Android library compiled by Unity's Gradle build. SDK/NDK versions come from the properties Unity
+// writes into gradle.properties.
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.vrwebview.core'
+    compileSdk((findProperty('unity.compileSdkVersion') ?: 36) as int)
+    buildToolsVersion(findProperty('unity.buildToolsVersion') ?: '36.0.0')
+
+    // Point AGP at Unity's bundled NDK by path: the bundled SDK is read-only, so it cannot install one.
+    def unityNdk = findProperty('unity.androidNdkPath') ?: System.getenv('ANDROID_NDK_ROOT')
+    if (unityNdk) ndkPath unityNdk
+    if (findProperty('unity.androidNdkVersion')) ndkVersion findProperty('unity.androidNdkVersion')
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src/main/java']
+        }
+    }
+
+    defaultConfig {
+        minSdk 29
+        consumerProguardFiles 'consumer-rules.pro'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
